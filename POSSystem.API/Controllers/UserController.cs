@@ -17,7 +17,6 @@ namespace POSSystem.API.Controllers {
             _db = db;
             _mapper = mapper;
         }
-        [HttpHead]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserDTO>>> GetAll() {
             try {
@@ -33,7 +32,7 @@ namespace POSSystem.API.Controllers {
                     );
             }
         }
-        [HttpGet]
+        [HttpGet("username")]
         public async Task<ActionResult<IEnumerable<UserDTO>>> GetById(string username) {
             try {
                 var result = await _db.GetByIdAsync(username);

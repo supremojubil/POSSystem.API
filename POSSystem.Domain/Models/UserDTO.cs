@@ -11,5 +11,6 @@ namespace POSSystem.Domain.Models {
         public string UserLevel { get; set; }
         public string Status { get; set; }
         public DateTime DateCreated { get; set; }
+        public string CreatedBy { get; set; }
     }
 }

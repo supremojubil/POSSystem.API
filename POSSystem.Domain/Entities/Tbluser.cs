@@ -14,4 +14,6 @@ public partial class Tbluser
     public string Status { get; set; } = null!;
 
     public DateTime DateCreated { get; set; }
+
+    public string CreatedBy { get; set; }
 }

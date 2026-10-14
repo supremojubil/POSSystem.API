@@ -8,8 +8,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Data.Entity;
 using POSSystem.Domain.MappingProfile;
+using Microsoft.EntityFrameworkCore;
 
 namespace POSSystem.Domain.Repositories {
     public class UserRepo : BaseRepo<PosDbContext>, IUserRepo {
@@ -28,6 +28,9 @@ namespace POSSystem.Domain.Repositories {
 
         public async Task Delete(string id, CancellationInfo cancelInfo = null) {
             var tbl = await GetByIdAsync(id);
+            if (tbl == null) {
+                return;
+            }
             _ts.Tbluser.Remove(tbl);
             await _ts.SaveChangesAsync();
         }
@@ -52,6 +55,9 @@ namespace POSSystem.Domain.Repositories {
 
         public async Task<bool> UpdatePassword(UserDTOPassword item) {
             var tbl = await GetByIdAsync(item.UserName);
+            if (tbl == null) {
+                return false;
+            }
             var con = MappingProfileUpdate.GetConfig();
             con.CreateMapper().Map(item, tbl);
             await _ts.SaveChangesAsync();

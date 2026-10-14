@@ -1,4 +1,5 @@
-﻿using BaseProject.EFCore.Repository;
+﻿using BaseProject.BaseClass;
+using BaseProject.EFCore.Repository;
 using BaseProject.Infrastructure;
 using POSSystem.Domain.Data;
 using POSSystem.Domain.Entities;
@@ -31,7 +32,7 @@ namespace POSSystem.Domain.Repositories {
 
         public async Task Delete(string id, CancellationInfo cancelInfo = null) {
             var tbl = await GetByIdAsync(id);
-            var result = await _ts.Tblproductcategory.Where(c => c.ProductCategory == id).FirstOrDefaultAsync();
+            var result = await _ts.Tblproductlist.Where(c => c.ProductCategory == id && c.Status == BaseConstants.ACTIVE_STATUS).FirstOrDefaultAsync();
             if (result != null) {
                 throw new ArgumentException("The category is already used.");
             }

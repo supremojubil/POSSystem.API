@@ -1,4 +1,5 @@
-﻿using BaseProject.BaseClass;
+﻿using AutoMapper;
+using BaseProject.BaseClass;
 using BaseProject.EFCore.Repository;
 using BaseProject.Infrastructure;
 using POSSystem.Domain.Data;
@@ -7,14 +8,16 @@ using POSSystem.Domain.MappingProfile;
 using POSSystem.Domain.Models;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
+using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace POSSystem.Domain.Repositories {
     public class ProductCategoryRepo : BaseRepo<PosDbContext>, IProductCategoryRepo {
-        public ProductCategoryRepo(PosDbContext ts) : base(ts) {
+        private readonly IMapper _mapper;
+        public ProductCategoryRepo(PosDbContext ts, IMapper mapper) : base(ts) {
+            _mapper = mapper;
         }
 
         public async Task<Tblproductcategory> AddToTheDatabase(ProductCategoryDTO entity) {
@@ -23,8 +26,7 @@ namespace POSSystem.Domain.Repositories {
             //if (temp != null) {
             //    throw new ArgumentException("Category already exist.");
             //}
-            var con = MappingProfileAdd.GetConfig();
-            con.CreateMapper().Map(entity, tbl);
+            _mapper.Map(entity, tbl);
             _ts.Tblproductcategory.Add(tbl);
             await _ts.SaveChangesAsync();
             return tbl;

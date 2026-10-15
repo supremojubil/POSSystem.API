@@ -15,8 +15,5 @@ namespace POSSystem.Domain.MappingProfile {
             CreateMap<Tblunitofmeasure, UnitOfMeasureDTO>().ReverseMap();
         
         }
-        public static MapperConfiguration GetConfig() {
-            return new MapperConfiguration(c => c.AddProfile(new MappingProfile()));
-        }
     }
 }

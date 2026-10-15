@@ -10,17 +10,18 @@ using System.Text;
 using System.Threading.Tasks;
 using POSSystem.Domain.MappingProfile;
 using Microsoft.EntityFrameworkCore;
+using AutoMapper;
 
 namespace POSSystem.Domain.Repositories {
     public class UserRepo : BaseRepo<PosDbContext>, IUserRepo {
-        public UserRepo(PosDbContext ts) : base(ts) {
-
+        private readonly IMapper _mapper;
+        public UserRepo(PosDbContext ts, IMapper mapper) : base(ts) {
+            _mapper = mapper;
         }
 
         public async Task<Tbluser> AddToTheDatabase(UserDTO entity) {
             var tbl = new Tbluser();
-            var con = MappingProfileAdd.GetConfig();
-            con.CreateMapper().Map(entity, tbl);
+            _mapper.Map(entity, tbl);
             _ts.Tbluser.Add(tbl);
             await _ts.SaveChangesAsync();
             return tbl;
@@ -58,8 +59,7 @@ namespace POSSystem.Domain.Repositories {
             if (tbl == null) {
                 return false;
             }
-            var con = MappingProfileUpdate.GetConfig();
-            con.CreateMapper().Map(item, tbl);
+            _mapper.Map(item, tbl);
             await _ts.SaveChangesAsync();
             return true;
         }

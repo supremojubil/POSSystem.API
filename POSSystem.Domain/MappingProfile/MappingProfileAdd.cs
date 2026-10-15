@@ -13,10 +13,8 @@ namespace POSSystem.Domain.MappingProfile {
             CreateMap<Tbluser, UserDTO>().ReverseMap();
 
             CreateMap<Tblproductcategory, ProductCategoryDTO>().ReverseMap();
+            CreateMap<Tblunitofmeasure, UnitOfMeasureDTO>().ReverseMap();
 
-        }
-        public static MapperConfiguration GetConfig() {
-            return new MapperConfiguration(c => c.AddProfile(new MappingProfileAdd()));
         }
     }
 }

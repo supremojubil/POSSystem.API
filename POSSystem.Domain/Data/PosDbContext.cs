@@ -5,8 +5,11 @@ using POSSystem.Domain.Entities;
 
 namespace POSSystem.Domain.Data;
 
-public partial class PosDbContext : DbContext {
-    public PosDbContext(DbContextOptions<PosDbContext> options) : base(options) {
+public partial class PosDbContext : DbContext
+{
+    public PosDbContext(DbContextOptions<PosDbContext> options)
+        : base(options)
+    {
     }
 
     public virtual DbSet<Tblcustomer> Tblcustomer { get; set; }
@@ -49,12 +52,14 @@ public partial class PosDbContext : DbContext {
 
     public virtual DbSet<Tblwarehouselist> Tblwarehouselist { get; set; }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
         modelBuilder
             .UseCollation("utf8mb4_unicode_520_ci")
             .HasCharSet("utf8mb4");
 
-        modelBuilder.Entity<Tblcustomer>(entity => {
+        modelBuilder.Entity<Tblcustomer>(entity =>
+        {
             entity.HasKey(e => e.CustomerCode).HasName("PRIMARY");
 
             entity
@@ -77,7 +82,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UpdatedBy).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblcustomerledger>(entity => {
+        modelBuilder.Entity<Tblcustomerledger>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -96,7 +102,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.TransType).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblcustomerpayment>(entity => {
+        modelBuilder.Entity<Tblcustomerpayment>(entity =>
+        {
             entity.HasKey(e => e.TransNo).HasName("PRIMARY");
 
             entity
@@ -123,7 +130,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UpdatedBy).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblcustomerpaymentdetail>(entity => {
+        modelBuilder.Entity<Tblcustomerpaymentdetail>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -143,7 +151,8 @@ public partial class PosDbContext : DbContext {
                 .HasConstraintName("tblcustomerpaymentdetails_TransNo");
         });
 
-        modelBuilder.Entity<Tblitemledger>(entity => {
+        modelBuilder.Entity<Tblitemledger>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -164,7 +173,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UnitCost).HasPrecision(10, 2);
         });
 
-        modelBuilder.Entity<Tblproductcategory>(entity => {
+        modelBuilder.Entity<Tblproductcategory>(entity =>
+        {
             entity.HasKey(e => e.ProductCategory).HasName("PRIMARY");
 
             entity
@@ -172,7 +182,8 @@ public partial class PosDbContext : DbContext {
                 .UseCollation("utf8mb4_0900_ai_ci");
         });
 
-        modelBuilder.Entity<Tblproductlist>(entity => {
+        modelBuilder.Entity<Tblproductlist>(entity =>
+        {
             entity.HasKey(e => e.ProductCode).HasName("PRIMARY");
 
             entity
@@ -194,7 +205,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UpdatedBy).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblreceive>(entity => {
+        modelBuilder.Entity<Tblreceive>(entity =>
+        {
             entity.HasKey(e => e.TransNo).HasName("PRIMARY");
 
             entity
@@ -225,7 +237,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UpdatedBy).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblreceiveitemdetail>(entity => {
+        modelBuilder.Entity<Tblreceiveitemdetail>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -249,7 +262,8 @@ public partial class PosDbContext : DbContext {
                 .HasConstraintName("tblreceiveitemdetails_TransNo");
         });
 
-        modelBuilder.Entity<Tblsale>(entity => {
+        modelBuilder.Entity<Tblsale>(entity =>
+        {
             entity.HasKey(e => e.TransNo).HasName("PRIMARY");
 
             entity
@@ -280,7 +294,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UpdatedBy).HasMaxLength(255);
         });
 
-        modelBuilder.Entity<Tblsaledetail>(entity => {
+        modelBuilder.Entity<Tblsaledetail>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -305,7 +320,8 @@ public partial class PosDbContext : DbContext {
                 .HasConstraintName("tblsaledetails_TransNo");
         });
 
-        modelBuilder.Entity<Tblsupplierledger>(entity => {
+        modelBuilder.Entity<Tblsupplierledger>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -326,7 +342,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.TransType).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblsupplierlist>(entity => {
+        modelBuilder.Entity<Tblsupplierlist>(entity =>
+        {
             entity.HasKey(e => e.SupplierCode).HasName("PRIMARY");
 
             entity
@@ -351,7 +368,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UpdatedBy).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblsupplierpayment>(entity => {
+        modelBuilder.Entity<Tblsupplierpayment>(entity =>
+        {
             entity.HasKey(e => e.TransNo).HasName("PRIMARY");
 
             entity
@@ -377,7 +395,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UpdatedBy).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblsupplierpaymentdetail>(entity => {
+        modelBuilder.Entity<Tblsupplierpaymentdetail>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -398,7 +417,8 @@ public partial class PosDbContext : DbContext {
                 .HasConstraintName("tblsupplierpaymentdetails_TransNo");
         });
 
-        modelBuilder.Entity<Tblsystemsetting>(entity => {
+        modelBuilder.Entity<Tblsystemsetting>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -421,7 +441,8 @@ public partial class PosDbContext : DbContext {
                 .HasColumnName("VATType");
         });
 
-        modelBuilder.Entity<Tblunitofmeasure>(entity => {
+        modelBuilder.Entity<Tblunitofmeasure>(entity =>
+        {
             entity.HasKey(e => e.UnitOfMeasure).HasName("PRIMARY");
 
             entity
@@ -431,7 +452,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UnitOfMeasure).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tbluser>(entity => {
+        modelBuilder.Entity<Tbluser>(entity =>
+        {
             entity.HasKey(e => e.Username).HasName("PRIMARY");
 
             entity
@@ -439,6 +461,7 @@ public partial class PosDbContext : DbContext {
                 .UseCollation("utf8mb4_0900_ai_ci");
 
             entity.Property(e => e.Username).HasMaxLength(50);
+            entity.Property(e => e.CreatedBy).HasMaxLength(50);
             entity.Property(e => e.DateCreated)
                 .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("datetime");
@@ -447,7 +470,8 @@ public partial class PosDbContext : DbContext {
             entity.Property(e => e.UserLevel).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblwarehouseitemdetail>(entity => {
+        modelBuilder.Entity<Tblwarehouseitemdetail>(entity =>
+        {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
             entity
@@ -457,10 +481,13 @@ public partial class PosDbContext : DbContext {
             entity.HasIndex(e => new { e.WarehouseCode, e.ProductCode }, "UK_tblwarehouseitemdetail").IsUnique();
 
             entity.Property(e => e.AveCost).HasPrecision(10, 2);
+            entity.Property(e => e.Description).HasMaxLength(255);
             entity.Property(e => e.RetailPrice).HasPrecision(10, 2);
+            entity.Property(e => e.UnitOfMeasure).HasMaxLength(50);
         });
 
-        modelBuilder.Entity<Tblwarehouselist>(entity => {
+        modelBuilder.Entity<Tblwarehouselist>(entity =>
+        {
             entity.HasKey(e => e.WarehouseCode).HasName("PRIMARY");
 
             entity

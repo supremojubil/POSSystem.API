@@ -78,7 +78,7 @@ namespace POSSystem.API.Controllers {
             }
         }
         // DELETE: 
-        [HttpDelete("{productCategory}")]
+        [HttpDelete]
         public async Task<ActionResult<IEnumerable<ProductCategoryDTO>>> DeleteUser(string id) {
             try {
                 var userToDelete = await _db.GetByIdAsync(id);

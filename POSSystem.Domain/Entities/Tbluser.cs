@@ -15,5 +15,5 @@ public partial class Tbluser
 
     public DateTime DateCreated { get; set; }
 
-    public string CreatedBy { get; set; }
+    public string? CreatedBy { get; set; }
 }

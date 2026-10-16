@@ -27,7 +27,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while retrieving unit.",
+                    title: "An error occured while retrieving data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
@@ -42,7 +42,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while retrieving unit.",
+                    title: "An error occured while retrieving data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
@@ -72,13 +72,13 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while creating the unit.",
+                    title: "An error occured while creating the data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
         }
         // DELETE: 
-        [HttpDelete("{uniitofmeasure}")]
+        [HttpDelete]
         public async Task<ActionResult<IEnumerable<UnitOfMeasureDTO>>> DeleteUOM(string id) {
             try {
                 var userToDelete = await _db.GetByIdAsync(id);
@@ -90,7 +90,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while deleting the unit.",
+                    title: "An error occured while deleting the data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }

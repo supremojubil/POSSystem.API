@@ -1,0 +1,99 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using POSSystem.Domain.Models;
+using POSSystem.Domain.Services;
+using System.Data.Entity.Validation;
+using System.Text;
+
+namespace POSSystem.API.Controllers {
+    [Route("api/[controller]")]
+    [ApiController]
+    public class WarehouseListController : ControllerBase {
+        private readonly IWarehouseListService _db;
+        private readonly IMapper _mapper;
+
+        public WarehouseListController(IWarehouseListService db, IMapper mapper) {
+            _db = db;
+            _mapper = mapper;
+        }
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<WarehouseListDTO>>> GetAll() {
+            try {
+                var result = await _db.GetAllAsync();
+                if (result == null) return NotFound();
+                var mappedResult = _mapper.Map<IEnumerable<WarehouseListDTO>>(result);
+                return Ok(mappedResult);
+            }
+            catch (Exception) {
+                return Problem(
+                    title: "An error occured while retrieving data.",
+                    statusCode: StatusCodes.Status500InternalServerError
+                    );
+            }
+        }
+        [HttpGet("WarehouseCode")]
+        public async Task<ActionResult<IEnumerable<WarehouseListDTO>>> GetById(string id) {
+            try {
+                var result = await _db.GetByIdAsync(id);
+                if (result == null) return NotFound();
+                var mappedResult = _mapper.Map<WarehouseListDTO>(result);
+                return Ok(mappedResult);
+            }
+            catch (Exception) {
+                return Problem(
+                    title: "An error occured while retrieving data.",
+                    statusCode: StatusCodes.Status500InternalServerError
+                    );
+            }
+        }
+        [HttpPost]
+        public async Task<ActionResult<IEnumerable<WarehouseListDTO>>> CreateUnit(WarehouseListDTO dto) {
+            try {
+                if (dto == null) {
+                    return BadRequest("Valid data is required.");
+                }
+                var tempUser = await _db.GetByIdAsync(dto.WarehouseCode);
+                if (tempUser != null) {
+                    return Conflict($"warehouse '{dto.WarehouseCode}' already exists.");
+                }
+                var result = await _db.AddToTheDatabase(dto);
+                var mappedResult = _mapper.Map<WarehouseListDTO>(result);
+                return Ok(mappedResult);
+            }
+            catch (DbEntityValidationException ex) {
+                StringBuilder errString = new StringBuilder();
+                foreach (var validationErrors in ex.EntityValidationErrors) {
+                    foreach (var validationError in validationErrors.ValidationErrors) {
+                        errString.AppendLine($"Property: {validationError.PropertyName} Error: {validationError.ErrorMessage}");
+                    }
+                }
+                return BadRequest(errString.ToString());
+            }
+            catch (Exception) {
+                return Problem(
+                    title: "An error occured while creating the data.",
+                    statusCode: StatusCodes.Status500InternalServerError
+                    );
+            }
+        }
+        // DELETE: 
+        [HttpDelete]
+        public async Task<ActionResult<IEnumerable<WarehouseListDTO>>> DeleteWarehouse(string id) {
+            try {
+                var userToDelete = await _db.GetByIdAsync(id);
+                if (userToDelete == null) {
+                    return NotFound();
+                }
+                await _db.Delete(id, null);
+                return Ok();
+            }
+            catch (Exception) {
+                return Problem(
+                    title: "An error occured while deleting the data.",
+                    statusCode: StatusCodes.Status500InternalServerError
+                    );
+            }
+        }
+    }
+}

@@ -16,4 +16,8 @@ public partial class Tblwarehouseitemdetail
     public decimal? AveCost { get; set; }
 
     public decimal? RetailPrice { get; set; }
+
+    public string? UnitOfMeasure { get; set; }
+
+    public string? Description { get; set; }
 }

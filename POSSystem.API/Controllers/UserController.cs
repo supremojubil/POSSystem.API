@@ -27,7 +27,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while retrieving users.",
+                    title: "An error occured while retrieving data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
@@ -42,7 +42,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while retrieving users.",
+                    title: "An error occured while retrieving data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
@@ -72,13 +72,13 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while creating the user.",
+                    title: "An error occured while creating the data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
         }
-        // DELETE: api/user/{username}
-        [HttpDelete("{username}")]
+        // DELETE:
+        [HttpDelete]
         public async Task<ActionResult<IEnumerable<UserDTO>>> DeleteUser(string username) {
             try {
                 var userToDelete = await _db.GetByIdAsync(username);
@@ -90,7 +90,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while deleting the user.",
+                    title: "An error occured while deleting the data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
@@ -121,7 +121,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while updating user password",
+                    title: "An error occured while updating data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }
@@ -136,7 +136,7 @@ namespace POSSystem.API.Controllers {
             }
             catch (Exception) {
                 return Problem(
-                    title: "An error occured while searching user.",
+                    title: "An error occured while searching data.",
                     statusCode: StatusCodes.Status500InternalServerError
                     );
             }

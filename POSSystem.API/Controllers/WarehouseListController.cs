@@ -48,7 +48,7 @@ namespace POSSystem.API.Controllers {
             }
         }
         [HttpPost]
-        public async Task<ActionResult<IEnumerable<WarehouseListDTO>>> CreateUnit(WarehouseListDTO dto) {
+        public async Task<ActionResult<IEnumerable<WarehouseListDTO>>> CreateWarehouse(WarehouseListDTO dto) {
             try {
                 if (dto == null) {
                     return BadRequest("Valid data is required.");
@@ -78,7 +78,7 @@ namespace POSSystem.API.Controllers {
             }
         }
         // DELETE: 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<ActionResult<IEnumerable<WarehouseListDTO>>> DeleteWarehouse(string id) {
             try {
                 var userToDelete = await _db.GetByIdAsync(id);

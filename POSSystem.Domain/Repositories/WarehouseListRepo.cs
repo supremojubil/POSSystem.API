@@ -20,7 +20,7 @@ namespace POSSystem.Domain.Repositories {
 
         public async Task<Tblwarehouselist> AddToTheDatabase(WarehouseListDTO entity) {
             var tbl = new Tblwarehouselist();
-            _mapper.Map(tbl, entity);
+            _mapper.Map(entity, tbl);
             _ts.Tblwarehouselist.Add(tbl);
             await _ts.SaveChangesAsync();
             return tbl;

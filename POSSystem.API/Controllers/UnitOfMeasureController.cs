@@ -78,7 +78,7 @@ namespace POSSystem.API.Controllers {
             }
         }
         // DELETE: 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<ActionResult<IEnumerable<UnitOfMeasureDTO>>> DeleteUOM(string id) {
             try {
                 var userToDelete = await _db.GetByIdAsync(id);

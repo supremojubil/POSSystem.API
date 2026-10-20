@@ -33,7 +33,7 @@ namespace POSSystem.API.Controllers {
                     );
             }
         }
-        [HttpGet("ProductCode")]
+        [HttpGet("productCode")]
         public async Task<ActionResult<IEnumerable<ProductDTO>>> GetById(long id) {
             try {
                 var result = await _db.GetByIdAsync(id);
@@ -75,7 +75,7 @@ namespace POSSystem.API.Controllers {
             }
         }
         // DELETE: 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<ActionResult<IEnumerable<ProductDTO>>> DeleteProduct(long id) {
             try {
                 var userToDelete = await _db.GetByIdAsync(id);

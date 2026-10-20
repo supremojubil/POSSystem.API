@@ -25,7 +25,7 @@ namespace POSSystem.Domain.Repositories {
                 throw new ArgumentException("The item is already exist.");
             }
             var tbl = new Tblproductlist();
-            _mapper.Map(tbl, entity);
+            _mapper.Map(entity, tbl);
             _ts.Tblproductlist.Add(tbl);
             await _ts.SaveChangesAsync();
             var tblw = await _ts.Tblwarehouselist.ToListAsync();

@@ -16,6 +16,8 @@ namespace POSSystem.Domain.MappingProfile {
             CreateMap<Tblwarehouselist, WarehouseListDTO>().ReverseMap();
             CreateMap<Tblproductlist, ProductDTO>().ReverseMap();
             CreateMap<Tblwarehouseitemdetail, WarehouseItemDetailDTO>().ReverseMap();
+            CreateMap<Tblcustomer, CustomerDTO>().ReverseMap();
+            CreateMap<Tblsupplierlist, SupplierDTO>().ReverseMap();
         
         }
     }

@@ -41,6 +41,10 @@ namespace POSSystem.API.App_Start {
             services.AddScoped<IWarehouseListRepo , WarehouseListRepo>();
             services.AddTransient<IProductRepo, ProductRepo>();
             services.AddTransient<IProductService, ProductService>();
+            services.AddTransient<ICustomerRepo, CustomerRepo>();
+            services.AddTransient<ICustomerService, CustomerService>();
+            services.AddTransient<ISupplierRepo, SupplierRepo>();
+            services.AddTransient<ISupplierService, SupplierService>();
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using BaseProject.Infrastructure;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using POSSystem.Domain.Models;
@@ -76,13 +77,13 @@ namespace POSSystem.API.Controllers {
         }
         // DELETE: 
         [HttpDelete("{id}")]
-        public async Task<ActionResult<IEnumerable<ProductDTO>>> DeleteProduct(long id) {
+        public async Task<ActionResult<IEnumerable<ProductDTO>>> DeleteProduct(long id, CancellationInfo cancelInfo = null) {
             try {
                 var userToDelete = await _db.GetByIdAsync(id);
                 if (userToDelete == null) {
                     return NotFound();
                 }
-                await _db.Delete(id, null);
+                await _db.Delete(id, cancelInfo);
                 return Ok();
             }
             catch (Exception) {
@@ -103,6 +104,39 @@ namespace POSSystem.API.Controllers {
             catch (Exception) {
                 return Problem(
                     title: "An error occurred while searching for products.",
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+        }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<ProductDTO>> UpdateProduct(long id, ProductDTO dto) {
+            try {
+                if (dto == null) {
+                    return BadRequest("Valid data is required.");
+                }
+
+                if (id != dto.ProductCode) {
+                    return BadRequest("The product code in the URL does not match the product code in the request.");
+                }
+
+                var existingProduct = await _db.GetByIdAsync(id);
+
+                if (existingProduct == null) {
+                    return NotFound("Product not found.");
+                }
+
+                var result = await _db.UpdateTheDatabase(dto);
+
+                var mappedResult = _mapper.Map<ProductDTO>(result);
+
+                return Ok(mappedResult);
+            }
+            catch (ArgumentException ex) {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception) {
+                return Problem(
+                    title: "An error occurred while updating the product.",
                     statusCode: StatusCodes.Status500InternalServerError
                 );
             }

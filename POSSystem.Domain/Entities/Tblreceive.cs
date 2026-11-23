@@ -15,6 +15,8 @@ public partial class Tblreceive
 
     public string? WarehouseCode { get; set; }
 
+    public string? TransType { get; set; }
+
     public DateTime? InvDate { get; set; }
 
     public string? InvNo { get; set; }

@@ -18,6 +18,11 @@ namespace POSSystem.Domain.MappingProfile {
             CreateMap<Tblwarehouseitemdetail, WarehouseItemDetailDTO>().ReverseMap();
             CreateMap<Tblcustomer, CustomerDTO>().ReverseMap();
             CreateMap<Tblsupplierlist, SupplierDTO>().ReverseMap();
+            CreateMap<Tblreceive, ReceiveDTO>()
+                .ForMember(dest => dest.ItemList, opt => opt.MapFrom(src => src.Tblreceiveitemdetail))
+                .ReverseMap()
+                .ForMember(dest => dest.Tblreceiveitemdetail, opt => opt.MapFrom(src => src.ItemList));
+            CreateMap<Tblreceiveitemdetail, ReceiveDetailDTO>().ReverseMap();
         
         }
     }

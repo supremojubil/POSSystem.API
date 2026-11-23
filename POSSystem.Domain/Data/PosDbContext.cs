@@ -234,6 +234,7 @@ public partial class PosDbContext : DbContext
             entity.Property(e => e.Remarks).HasMaxLength(255);
             entity.Property(e => e.Status).HasMaxLength(50);
             entity.Property(e => e.SupplierName).HasMaxLength(255);
+            entity.Property(e => e.TransType).HasMaxLength(50);
             entity.Property(e => e.UpdatedBy).HasMaxLength(50);
         });
 
